@@ -26,7 +26,7 @@ export interface ApplicantRecord {
   jobTitle: string;
   fullName: string;
   nickname: string;
-  age: number;
+  age?: number;
   phone: string;
   email: string;
   availability: string;

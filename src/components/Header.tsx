@@ -1,7 +1,5 @@
 import {
   Briefcase,
-  ClipboardCheck,
-  LogIn,
   LogOut,
   ShieldCheck,
   User,
@@ -40,7 +38,6 @@ export function Header({
   const navItems: { id: Screen; label: string }[] = [
     { id: 'jobs', label: 'ตำแหน่งงาน' },
     { id: 'apply', label: 'สมัครงาน' },
-    { id: 'status', label: 'ติดตามสถานะ' },
     ...(isHrStaff ? [{ id: 'hr' as Screen, label: 'ฝ่ายบุคคล (HR)' }] : []),
   ];
 
@@ -101,20 +98,12 @@ export function Header({
           {!isSignedIn ? (
             <button
               type="button"
-              onClick={activeScreen === 'jobs' ? onSignIn : () => onNavigate('status')}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md hover:bg-light-primary-container transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={onSignIn}
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:border-light-primary hover:text-light-primary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {activeScreen === 'status' ? (
-                <>
-                  <ClipboardCheck className="w-4 h-4 shrink-0" />
-                  <span>ติดตามสถานะ</span>
-                </>
-              ) : (
-                <>
-                  <LogIn className="w-4 h-4 shrink-0" />
-                  <span>เข้าสู่ระบบ</span>
-                </>
-              )}
+              <ShieldCheck className="w-4 h-4 shrink-0 text-light-primary" />
+              <span className="sm:hidden">สำหรับ HR</span>
+              <span className="hidden sm:inline">เจ้าหน้าที่ (HR)</span>
             </button>
           ) : (
             <div className="flex items-center gap-1.5 shrink-0">
@@ -131,7 +120,7 @@ export function Header({
               ) : (
                 <button
                   type="button"
-                  onClick={() => onNavigate('status')}
+                  onClick={() => onNavigate('apply')}
                   className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant font-headline text-label-md text-light-on-surface whitespace-nowrap shrink-0 hover:border-light-primary transition cursor-pointer"
                 >
                   <User className="w-4 h-4 text-light-primary shrink-0" />

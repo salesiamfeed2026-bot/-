@@ -57,6 +57,10 @@ service cloud.firestore {
       return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
     }
 
+    function isOptionalAge(data) {
+      return !('age' in data) || (data.age is int && data.age >= 15 && data.age <= 80);
+    }
+
     // ---------- Validation Blueprints ----------
     function isValidJobPosting(data) {
       return data.keys().hasAll([
@@ -110,15 +114,7 @@ service cloud.firestore {
           'jobId',
           'jobTitle',
           'fullName',
-          'nickname',
-          'age',
           'phone',
-          'email',
-          'availability',
-          'expectedSalary',
-          'experienceSummary',
-          'resumeFileName',
-          'resumeFileSize',
           'status',
           'submittedDate',
           'interviewConfirmed',
@@ -159,16 +155,16 @@ service cloud.firestore {
         && isValidId(data.jobId)
         && data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 160
         && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 160
-        && data.nickname is string && data.nickname.size() <= 60
-        && data.age is int && data.age >= 15 && data.age <= 80
+        && isOptionalString(data, 'nickname', 60)
+        && isOptionalAge(data)
         && data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 32
-        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
-        && data.availability is string && data.availability.size() >= 1 && data.availability.size() <= 80
-        && data.expectedSalary is string && data.expectedSalary.size() >= 1 && data.expectedSalary.size() <= 40
-        && data.experienceSummary is string && data.experienceSummary.size() <= 2000
+        && isOptionalString(data, 'email', 160)
+        && isOptionalString(data, 'availability', 80)
+        && isOptionalString(data, 'expectedSalary', 40)
+        && isOptionalString(data, 'experienceSummary', 2000)
         && isOptionalString(data, 'experienceYearsLabel', 60)
-        && data.resumeFileName is string && data.resumeFileName.size() <= 200
-        && data.resumeFileSize is string && data.resumeFileSize.size() <= 40
+        && isOptionalString(data, 'resumeFileName', 200)
+        && isOptionalString(data, 'resumeFileSize', 40)
         && data.status is string && data.status in ['pending', 'interview', 'passed']
         && data.submittedDate is string && data.submittedDate.size() >= 1 && data.submittedDate.size() <= 40
         && isOptionalString(data, 'screenedDate', 40)
@@ -228,19 +224,33 @@ service cloud.firestore {
       allow delete: if isValidId(jobId) && isHrStaff();
     }
 
-    // ---------- Applications (/applications) — Strict PII Isolation ----------
+    // ---------- Applications (/applications) — Write-only Public Submit, Strict HR-only Reads ----------
     match /applications/{applicationId} {
       allow get: if isValidId(applicationId)
-        && isSignedIn()
-        && (existing().applicantUid == request.auth.uid || isHrStaff());
+        && (
+          isHrStaff()
+          || (
+            isVerifiedUser()
+            && existing().applicantUid == request.auth.uid
+            && existing().applicantUid != 'guest'
+          )
+        );
 
-      allow list: if isSignedIn()
-        && (resource.data.applicantUid == request.auth.uid || isHrStaff());
+      allow list: if isHrStaff()
+        || (
+          isVerifiedUser()
+          && resource.data.applicantUid == request.auth.uid
+          && resource.data.applicantUid != 'guest'
+        );
 
-      allow create: if isVerifiedUser()
-        && isValidId(applicationId)
+      // Public applicants can submit without logging in (write-only PII dropbox).
+      // All identity, state, schema, timestamp, and parent-job invariants remain strictly enforced.
+      allow create: if isValidId(applicationId)
         && isValidApplication(incoming())
-        && incoming().applicantUid == request.auth.uid
+        && (
+          incoming().applicantUid == 'guest'
+          || (isVerifiedUser() && incoming().applicantUid == request.auth.uid)
+        )
         && incoming().status == 'pending'
         && incoming().interviewConfirmed == false
         && incoming().createdAt == request.time
@@ -255,9 +265,10 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
-          // Action 1: Applicant confirms their own scheduled interview
+          // Action 1: Verified signed-in owner confirms their own scheduled interview
           (
             existing().applicantUid == request.auth.uid
+            && existing().applicantUid != 'guest'
             && existing().status == 'interview'
             && existing().interviewConfirmed == false
             && incoming().interviewConfirmed == true

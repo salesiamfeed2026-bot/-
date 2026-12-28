@@ -87,11 +87,11 @@ function mapApplicationDoc(
     jobTitle: String(data.jobTitle ?? ''),
     fullName: String(data.fullName ?? ''),
     nickname: String(data.nickname ?? ''),
-    age: Number(data.age ?? 20),
+    age: typeof data.age === 'number' ? data.age : undefined,
     phone: String(data.phone ?? ''),
     email: String(data.email ?? ''),
-    availability: String(data.availability ?? 'เริ่มงานได้ทันที'),
-    expectedSalary: String(data.expectedSalary ?? '15,000'),
+    availability: String(data.availability ?? ''),
+    expectedSalary: String(data.expectedSalary ?? ''),
     experienceSummary: String(data.experienceSummary ?? ''),
     experienceYearsLabel:
       typeof data.experienceYearsLabel === 'string'
@@ -531,7 +531,7 @@ export default function App() {
     jobTitle: string;
     fullName: string;
     nickname: string;
-    age: number;
+    age?: number;
     phone: string;
     email: string;
     availability: string;
@@ -540,40 +540,45 @@ export default function App() {
     resumeFileName: string;
     resumeFileSize: string;
   }): Promise<ApplicantRecord> => {
-    if (!user) {
-      throw new Error('กรุณาเข้าสู่ระบบก่อนส่งใบสมัคร');
-    }
     const suffix = `${Date.now().toString(36).toUpperCase().slice(-4)}${Math.floor(10 + Math.random() * 90)}`;
     const id = `KNC-2026-${suffix}`;
     const submittedDate = formatThaiShortDate(new Date());
     const path = `applications/${id}`;
-    const safeAge = Math.min(80, Math.max(15, Math.round(data.age)));
+    const applicantUid = user?.emailVerified ? user.uid : 'guest';
+    const safeAge =
+      typeof data.age === 'number' && Number.isFinite(data.age)
+        ? Math.min(80, Math.max(15, Math.round(data.age)))
+        : undefined;
+
+    const payload: Record<string, unknown> = {
+      applicantUid,
+      jobId: data.jobId,
+      jobTitle: clampString(data.jobTitle, 160),
+      fullName: clampString(data.fullName, 160),
+      nickname: clampString(data.nickname, 60),
+      phone: clampString(data.phone, 32),
+      email: clampString(data.email, 160),
+      availability: clampString(data.availability, 80),
+      expectedSalary: clampString(data.expectedSalary, 40),
+      experienceSummary: clampString(data.experienceSummary, 2000),
+      resumeFileName: clampString(data.resumeFileName, 200),
+      resumeFileSize: clampString(data.resumeFileSize, 40),
+      status: 'pending',
+      submittedDate,
+      interviewConfirmed: false,
+      note: 'ฝ่ายบุคคลกำลังตรวจสอบข้อมูลและจะติดต่อกลับทางโทรศัพท์',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (safeAge !== undefined) {
+      payload.age = safeAge;
+    }
 
     try {
-      await setDoc(doc(db, 'applications', id), {
-        applicantUid: user.uid,
-        jobId: data.jobId,
-        jobTitle: clampString(data.jobTitle, 160),
-        fullName: clampString(data.fullName, 160),
-        nickname: clampString(data.nickname, 60),
-        age: safeAge,
-        phone: clampString(data.phone, 32),
-        email: clampString(data.email, 160),
-        availability: clampString(data.availability, 80),
-        expectedSalary: clampString(data.expectedSalary, 40),
-        experienceSummary: clampString(data.experienceSummary, 2000),
-        resumeFileName: clampString(data.resumeFileName, 200),
-        resumeFileSize: clampString(data.resumeFileSize, 40),
-        status: 'pending',
-        submittedDate,
-        interviewConfirmed: false,
-        note: 'ฝ่ายบุคคลกำลังตรวจสอบคุณสมบัติและประสบการณ์ของคุณ',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
+      await setDoc(doc(db, 'applications', id), payload);
       const created: ApplicantRecord = {
         id,
-        applicantUid: user.uid,
+        applicantUid,
         jobId: data.jobId,
         jobTitle: data.jobTitle,
         fullName: data.fullName,
@@ -589,11 +594,13 @@ export default function App() {
         status: 'pending',
         submittedDate,
         interviewConfirmed: false,
-        note: 'ฝ่ายบุคคลกำลังตรวจสอบคุณสมบัติและประสบการณ์ของคุณ',
-        isCurrentApplicant: true,
+        note: 'ฝ่ายบุคคลกำลังตรวจสอบข้อมูลและจะติดต่อกลับทางโทรศัพท์',
+        isCurrentApplicant: Boolean(user?.emailVerified && applicantUid === user.uid),
         createdAtMs: Date.now(),
       };
-      setApplicants((prev) => [created, ...prev]);
+      if (isHrStaff || created.isCurrentApplicant) {
+        setApplicants((prev) => [created, ...prev]);
+      }
       return created;
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, path);
@@ -765,6 +772,27 @@ export default function App() {
       );
     }
 
+    if (activeScreen === 'apply') {
+      if (!jobsLoaded) {
+        return (
+          <main className="flex-1 w-full max-w-2xl mx-auto px-page-margin md:px-gutter-lg py-section flex flex-col gap-4">
+            <div className="h-96 rounded-xl bg-light-surface-container animate-pulse" />
+          </main>
+        );
+      }
+      return (
+        <JobApplicationScreen
+          jobs={jobs}
+          selectedJobTitle={selectedJobTitle}
+          defaultFullName={user?.displayName ?? ''}
+          defaultEmail={user?.email ?? ''}
+          onSelectJobTitle={setSelectedJobTitle}
+          onSubmitApplication={handleSubmitApplication}
+          onGoToJobs={() => handleNavigate('jobs')}
+        />
+      );
+    }
+
     if (!authReady || roleLoading) {
       return (
         <main className="flex-1 w-full max-w-3xl mx-auto px-page-margin md:px-gutter-lg py-section flex flex-col gap-4">
@@ -790,23 +818,6 @@ export default function App() {
         onBackToJobs={() => handleNavigate('jobs')}
       />
     );
-
-    if (activeScreen === 'apply') {
-      if (!user) return renderAuthGate('applicant');
-      if (!user.emailVerified) return renderAuthGate('unverified');
-      return (
-        <JobApplicationScreen
-          jobs={jobs}
-          selectedJobTitle={selectedJobTitle}
-          defaultFullName={user.displayName ?? ''}
-          defaultEmail={user.email ?? ''}
-          onSelectJobTitle={setSelectedJobTitle}
-          onSubmitApplication={handleSubmitApplication}
-          onGoToStatus={() => handleNavigate('status')}
-          onGoToJobs={() => handleNavigate('jobs')}
-        />
-      );
-    }
 
     if (activeScreen === 'status') {
       if (!user) return renderAuthGate('applicant');
@@ -851,7 +862,7 @@ export default function App() {
         userEmail={user?.email}
         userDisplayName={user?.displayName}
         isHrStaff={isHrStaff}
-        onSignIn={() => handleNavigate('status')}
+        onSignIn={() => handleNavigate('hr')}
         onSignOut={handleSignOut}
       />
       {renderMainContent()}

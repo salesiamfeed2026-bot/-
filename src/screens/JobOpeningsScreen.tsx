@@ -417,7 +417,7 @@ export function JobOpeningsScreen({
             ขั้นตอนการสมัครงานง่ายๆ ใน 3 ขั้น
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            ติดตามสถานะใบสมัครและยืนยันวันสัมภาษณ์ได้ออนไลน์ทันที
+            ไม่ต้องสมัครสมาชิก กรอกเพียงชื่อและเบอร์โทร แล้วรอฝ่ายบุคคลติดต่อกลับ
           </p>
         </div>
 
@@ -427,10 +427,10 @@ export function JobOpeningsScreen({
               01
             </span>
             <h3 className="font-headline text-title-md text-light-on-surface">
-              เลือกตำแหน่งและกรอกใบสมัคร
+              เลือกตำแหน่ง กรอกชื่อและเบอร์โทร
             </h3>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              กรอกข้อมูลติดต่อ ประสบการณ์ทำงาน และเลือกช่วงเวลาที่สะดวกเริ่มงาน
+              ใช้เวลาไม่ถึง 1 นาที ส่งใบสมัครได้ทันทีโดยไม่ต้องสร้างบัญชี
             </p>
           </li>
 
@@ -439,10 +439,10 @@ export function JobOpeningsScreen({
               02
             </span>
             <h3 className="font-headline text-title-md text-light-on-surface">
-              ฝ่ายบุคคลคัดกรองข้อมูล
+              ฝ่ายบุคคลตรวจสอบข้อมูล
             </h3>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              ทีม HR ตรวจสอบคุณสมบัติและแจ้งวัน-เวลาสัมภาษณ์ในหน้าติดตามสถานะ
+              ทีม HR รับข้อมูลของคุณเข้าระบบคัดกรองและพิจารณาตามตำแหน่งที่สมัคร
             </p>
           </li>
 
@@ -451,10 +451,10 @@ export function JobOpeningsScreen({
               03
             </span>
             <h3 className="font-headline text-title-md text-light-on-surface">
-              สัมภาษณ์และรับทราบผล
+              โทรนัดสัมภาษณ์และแจ้งผล
             </h3>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              กดยืนยันเข้าร่วมสัมภาษณ์ และเช็กผลการคัดเลือกพร้อมวันเริ่มงานได้เลย
+              ทีมงานจะโทรติดต่อกลับตามเบอร์ที่ให้ไว้เพื่อยืนยันวันสัมภาษณ์และเริ่มงาน
             </p>
           </li>
         </ol>

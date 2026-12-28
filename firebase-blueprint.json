@@ -97,7 +97,7 @@
     },
     "Application": {
       "title": "Application",
-      "description": "ใบสมัครงานพร้อมข้อมูลติดต่อ (PII) จำกัดสิทธิ์เฉพาะเจ้าของใบสมัครและฝ่ายบุคคล",
+      "description": "ใบสมัครงานพร้อมข้อมูลติดต่อ (PII) บุคคลทั่วไปส่งได้โดยไม่ต้องล็อกอิน แต่การอ่าน/จัดการสงวนสิทธิ์เฉพาะฝ่ายบุคคล (HR) เท่านั้น",
       "type": "object",
       "properties": {
         "applicantUid": {
@@ -105,7 +105,7 @@
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$",
-          "description": "UID ของผู้สมัครงานจาก Firebase Authentication"
+          "description": "ค่า 'guest' สำหรับผู้สมัครทั่วไปที่ไม่ล็อกอิน หรือ UID จาก Firebase Authentication"
         },
         "jobId": {
           "type": "string",
@@ -129,41 +129,37 @@
         "nickname": {
           "type": "string",
           "maxLength": 60,
-          "description": "ชื่อเล่น"
+          "description": "ชื่อเล่น (ไม่บังคับ)"
         },
         "age": {
           "type": "integer",
-          "description": "อายุผู้สมัคร (15-80 ปี)"
+          "description": "อายุผู้สมัคร 15-80 ปี (ไม่บังคับ)"
         },
         "phone": {
           "type": "string",
           "minLength": 6,
           "maxLength": 32,
-          "description": "เบอร์โทรศัพท์ติดต่อกลับ (PII)"
+          "description": "เบอร์โทรศัพท์ติดต่อกลับ (PII, บังคับกรอก)"
         },
         "email": {
           "type": "string",
-          "format": "email",
-          "minLength": 5,
           "maxLength": 160,
-          "description": "อีเมลติดต่อกลับ (PII)"
+          "description": "อีเมลติดต่อกลับ (PII, ไม่บังคับ)"
         },
         "availability": {
           "type": "string",
-          "minLength": 1,
           "maxLength": 80,
           "description": "ช่วงเวลาที่พร้อมเริ่มงาน"
         },
         "expectedSalary": {
           "type": "string",
-          "minLength": 1,
           "maxLength": 40,
-          "description": "เงินเดือนที่คาดหวัง"
+          "description": "เงินเดือนที่คาดหวัง (ไม่บังคับ)"
         },
         "experienceSummary": {
           "type": "string",
           "maxLength": 2000,
-          "description": "สรุปประสบการณ์ทำงานที่ผ่านมา"
+          "description": "สรุปประสบการณ์ทำงานที่ผ่านมา (ไม่บังคับ)"
         },
         "experienceYearsLabel": {
           "type": "string",
@@ -173,12 +169,12 @@
         "resumeFileName": {
           "type": "string",
           "maxLength": 200,
-          "description": "ชื่อไฟล์เรซูเม่แนบ"
+          "description": "ชื่อไฟล์เรซูเม่แนบ (ไม่บังคับ)"
         },
         "resumeFileSize": {
           "type": "string",
           "maxLength": 40,
-          "description": "ขนาดไฟล์เรซูเม่แนบ"
+          "description": "ขนาดไฟล์เรซูเม่แนบ (ไม่บังคับ)"
         },
         "status": {
           "type": "string",
@@ -218,7 +214,7 @@
         },
         "interviewConfirmed": {
           "type": "boolean",
-          "description": "สถานะยืนยันเข้าร่วมสัมภาษณ์โดยผู้สมัคร"
+          "description": "สถานะยืนยันเข้าร่วมสัมภาษณ์"
         },
         "resultDate": {
           "type": "string",
@@ -256,15 +252,7 @@
         "jobId",
         "jobTitle",
         "fullName",
-        "nickname",
-        "age",
         "phone",
-        "email",
-        "availability",
-        "expectedSalary",
-        "experienceSummary",
-        "resumeFileName",
-        "resumeFileSize",
         "status",
         "submittedDate",
         "interviewConfirmed",
@@ -312,7 +300,7 @@
     },
     "/applications/{applicationId}": {
       "schema": { "$ref": "#/entities/Application" },
-      "description": "ใบสมัครงานของแต่ละบุคคล (จำกัดสิทธิ์เฉพาะเจ้าของและฝ่ายบุคคล)"
+      "description": "ใบสมัครงาน (สาธารณะส่งได้แบบ write-only ด้วยชื่อและเบอร์โทร, อ่านและจัดการได้เฉพาะ HR เท่านั้น)"
     },
     "/hrStaff/{emailKey}": {
       "schema": { "$ref": "#/entities/HrStaffMember" },

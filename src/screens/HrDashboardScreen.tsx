@@ -449,6 +449,13 @@ export function HrDashboardScreen({
               ? `${applicant.fullName} (${applicant.nickname})`
               : applicant.fullName;
 
+            const pendingParts = [
+              applicant.experienceYearsLabel,
+              applicant.availability,
+              applicant.expectedSalary ? `เงินเดือนที่คาดหวัง ${applicant.expectedSalary} บาท` : '',
+              `โทร ${applicant.phone}`,
+            ].filter(Boolean);
+
             const summaryLine =
               applicant.status === 'interview'
                 ? `นัดสัมภาษณ์ ${applicant.interviewDate ?? '30 ธ.ค. 69'} เวลา ${
@@ -464,9 +471,7 @@ export function HrDashboardScreen({
                   ? `กำหนดเริ่มงาน ${applicant.startDate ?? '2 ม.ค. 70'} • ${
                       applicant.branch ?? 'สาขาลาดพร้าว'
                     } • โทร ${applicant.phone}`
-                  : `${applicant.experienceYearsLabel ? `${applicant.experienceYearsLabel} • ` : ''}${
-                      applicant.availability
-                    } • เงินเดือนที่คาดหวัง ${applicant.expectedSalary} บาท • โทร ${applicant.phone}`;
+                  : pendingParts.join(' • ');
 
             return (
               <article
@@ -629,14 +634,14 @@ export function HrDashboardScreen({
                 <div className="flex flex-col min-w-0">
                   <dt className="font-label text-label-sm text-light-on-surface-variant">อีเมล</dt>
                   <dd className="font-body text-body-md text-light-on-surface truncate">
-                    {viewingResume.email}
+                    {viewingResume.email || 'ไม่ได้ระบุ'}
                   </dd>
                 </div>
               </div>
               <div className="flex flex-col gap-0.5">
                 <dt className="font-label text-label-sm text-light-on-surface-variant">อายุ</dt>
                 <dd className="font-body text-body-md tabular-nums text-light-on-surface">
-                  {viewingResume.age} ปี
+                  {viewingResume.age ? `${viewingResume.age} ปี` : 'ไม่ได้ระบุ'}
                 </dd>
               </div>
               <div className="flex flex-col gap-0.5">
@@ -644,7 +649,7 @@ export function HrDashboardScreen({
                   ความพร้อมเริ่มงาน
                 </dt>
                 <dd className="font-body text-body-md text-light-on-surface">
-                  {viewingResume.availability}
+                  {viewingResume.availability || 'ไม่ได้ระบุ'}
                 </dd>
               </div>
               <div className="flex flex-col gap-0.5">
@@ -652,7 +657,9 @@ export function HrDashboardScreen({
                   เงินเดือนที่คาดหวัง
                 </dt>
                 <dd className="font-mono text-mono-md tabular-nums text-light-on-surface">
-                  {viewingResume.expectedSalary} บาท/เดือน
+                  {viewingResume.expectedSalary
+                    ? `${viewingResume.expectedSalary} บาท/เดือน`
+                    : 'ไม่ได้ระบุ'}
                 </dd>
               </div>
               <div className="flex flex-col gap-0.5">
@@ -698,27 +705,33 @@ export function HrDashboardScreen({
               </div>
             )}
 
-            <div className="flex flex-col gap-1.5 px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <FileText className="w-5 h-5 text-light-primary shrink-0" />
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-label text-label-md text-light-on-surface truncate">
-                      {viewingResume.resumeFileName}
-                    </span>
-                    <span className="font-label text-label-sm tabular-nums text-light-on-surface-variant">
-                      {viewingResume.resumeFileSize ?? 'PDF Document'}
-                    </span>
+            {viewingResume.resumeFileName ? (
+              <div className="flex flex-col gap-1.5 px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <FileText className="w-5 h-5 text-light-primary shrink-0" />
+                    <div className="flex flex-col min-w-0">
+                      <span className="font-label text-label-md text-light-on-surface truncate">
+                        {viewingResume.resumeFileName}
+                      </span>
+                      <span className="font-label text-label-sm tabular-nums text-light-on-surface-variant">
+                        {viewingResume.resumeFileSize || 'ไฟล์อ้างอิง'}
+                      </span>
+                    </div>
                   </div>
+                  <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                    บันทึกชื่อไฟล์อ้างอิง
+                  </span>
                 </div>
-                <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
-                  บันทึกชื่อไฟล์อ้างอิง
-                </span>
+                <p className="font-body text-label-sm text-light-on-surface-variant">
+                  ระบบเก็บเฉพาะชื่อและขนาดไฟล์อ้างอิง กรุณาขอให้ผู้สมัครนำเอกสารฉบับจริงมาในวันสัมภาษณ์
+                </p>
               </div>
-              <p className="font-body text-label-sm text-light-on-surface-variant">
-                ระบบเก็บเฉพาะชื่อและขนาดไฟล์อ้างอิง กรุณาขอให้ผู้สมัครนำเอกสารฉบับจริงมาในวันสัมภาษณ์
+            ) : (
+              <p className="px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-label-md text-light-on-surface-variant">
+                ผู้สมัครไม่ได้แนบไฟล์เรซูเม่ (สมัครด่วนด้วยชื่อและเบอร์โทรศัพท์)
               </p>
-            </div>
+            )}
 
             <footer className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-light-outline-variant/60">
               <button
