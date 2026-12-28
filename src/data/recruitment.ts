@@ -134,7 +134,7 @@ export const INITIAL_JOBS: JobPosting[] = [
   },
   {
     id: 'delivery-rider',
-    title: 'พนักงานจัดส่งสินค้า (ไรเดอร์ประจำ)',
+    title: 'พนักงานขับรถส่งสินค้า (รถตู้ทึบ)',
     category: 'delivery',
     categoryLabel: 'จัดส่งสินค้า',
     categoryShortLabel: 'จัดส่ง',
@@ -143,7 +143,7 @@ export const INITIAL_JOBS: JobPosting[] = [
     salaryRange: '16,500 - 22,000 บาท/เดือน',
     salaryShort: '16,500 - 22,000 บ./ด.',
     description:
-      'จัดส่งอาหารให้ลูกค้าในพื้นที่ใกล้เคียง มีค่าน้ำมันและประกันอุบัติเหตุให้',
+      'ขับรถตู้ทึบจัดส่งสินค้าและวัตถุดิบตามสาขาและจุดหมายที่กำหนด ต้องมีใบขับขี่รถยนต์ส่วนบุคคล',
     defaultExpectedSalary: '18,500',
   },
 ];
@@ -227,7 +227,7 @@ export const INITIAL_APPLICANTS: ApplicantRecord[] = [
   },
   {
     id: 'KNC-2026-0476',
-    jobTitle: 'พนักงานจัดส่งสินค้า (ไรเดอร์ประจำ)',
+    jobTitle: 'พนักงานขับรถส่งสินค้า (รถตู้ทึบ)',
     fullName: 'ปิยะดา มั่นคง',
     nickname: 'ปิ๊ก',
     age: 27,
@@ -237,7 +237,7 @@ export const INITIAL_APPLICANTS: ApplicantRecord[] = [
     expectedSalary: '18,500',
     experienceYearsLabel: 'ประสบการณ์ 2 ปี',
     experienceSummary:
-      'ชำนาญเส้นทางโซนลาดพร้าว-พระราม 9-อโศก มีใบขับขี่รถจักรยานยนต์ส่วนบุคคล ประวัติดี ตรงต่อเวลา',
+      'ชำนาญเส้นทางโซนลาดพร้าว-พระราม 9-อโศก มีใบขับขี่รถยนต์ส่วนบุคคล ขับรถตู้ทึบส่งสินค้าได้คล่อง ตรงต่อเวลา',
     resumeFileName: 'Resume_Piyada_2026.pdf',
     resumeFileSize: '690 KB',
     status: 'passed',

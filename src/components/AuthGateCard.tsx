@@ -10,11 +10,15 @@ import {
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
+  Store,
   UserRound,
 } from 'lucide-react';
 import { isValidEmailAddress } from '../data/recruitment';
+import { BrandLogo } from './BrandLogo';
 
 export type AuthGateMode = 'applicant' | 'hr-login' | 'hr-denied' | 'unverified';
+
+const AUTH_SIDE_IMAGE = '/src/assets/images/hero_team_welcome_1798442850096.jpg';
 
 interface AuthGateCardProps {
   mode: AuthGateMode;
@@ -55,11 +59,13 @@ export function AuthGateCard({
   const [displayName, setDisplayName] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [localError, setLocalError] = useState('');
+  const [imgFailed, setImgFailed] = useState(false);
 
   const isDenied = mode === 'hr-denied';
   const isHrLogin = mode === 'hr-login';
   const isUnverified = mode === 'unverified';
   const displayError = localError || error;
+  const showSplitVisual = !isDenied && !isUnverified;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -105,275 +111,332 @@ export function AuthGateCard({
   };
 
   return (
-    <main className="flex-1 w-full max-w-xl mx-auto px-page-margin md:px-gutter-lg py-section flex items-center justify-center">
-      <section className="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 md:p-8 flex flex-col items-center text-center gap-5">
+    <main className="flex-1 w-full max-w-5xl mx-auto px-page-margin md:px-gutter-lg py-8 md:py-12 flex items-center justify-center">
+      <section
+        className={`w-full rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant ${
+          showSplitVisual ? 'grid grid-cols-1 md:grid-cols-12 items-stretch' : 'max-w-xl'
+        }`}
+      >
+        {/* Left Visual Column (desktop, login/signup modes only) */}
+        {showSplitVisual && (
+          <aside className="hidden md:flex md:col-span-5 relative flex-col justify-between p-7 text-white bg-gradient-to-br from-light-primary to-brand-red overflow-hidden">
+            {!imgFailed ? (
+              <img
+                src={AUTH_SIDE_IMAGE}
+                alt="บรรยากาศทีมงานร้านไก่นำโชค"
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center opacity-20">
+                <Store className="w-28 h-28" />
+              </div>
+            )}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/85 via-light-primary/65 to-black/50"
+            />
+
+            <div className="relative z-10 flex items-center gap-2.5">
+              <BrandLogo size="sm" />
+              <span className="font-headline text-title-md font-bold tracking-tight">
+                ไก่นำโชค
+              </span>
+            </div>
+
+            <div className="relative z-10 flex flex-col gap-2">
+              <p className="font-label text-label-sm text-white/85">
+                {isHrLogin ? 'ระบบสำหรับเจ้าหน้าที่ฝ่ายบุคคล' : 'ศูนย์รับสมัครงานออนไลน์'}
+              </p>
+              <h2 className="font-headline text-headline-md leading-snug text-balance">
+                {isHrLogin
+                  ? 'คัดกรองใบสมัครและจัดการตำแหน่งงานในที่เดียว'
+                  : 'สมัครงานและติดตามสถานะได้อย่างปลอดภัย'}
+              </h2>
+              <p className="font-body text-body-md text-white/85 leading-relaxed">
+                {isHrLogin
+                  ? 'สงวนสิทธิ์เฉพาะอีเมลผู้ดูแลระบบและทีมฝ่ายบุคคลที่ได้รับอนุมัติแล้วเท่านั้น'
+                  : 'ข้อมูลส่วนตัวของคุณจะถูกเก็บเป็นความลับ และเข้าดูได้เฉพาะตัวคุณกับฝ่ายบุคคลเท่านั้น'}
+              </p>
+            </div>
+          </aside>
+        )}
+
+        {/* Right Form Column */}
         <div
-          className={`w-14 h-14 rounded-full flex items-center justify-center ${
-            isDenied
-              ? 'bg-light-error-container text-light-on-error-container'
-              : isUnverified
-                ? 'bg-light-secondary-container text-light-on-secondary-container'
-                : isHrLogin
-                  ? 'bg-light-secondary-container text-light-on-secondary-container'
-                  : 'bg-light-surface-variant text-light-primary'
-          }`}
+          className={`${
+            showSplitVisual ? 'md:col-span-7' : ''
+          } p-6 md:p-8 flex flex-col items-center text-center gap-5`}
         >
-          {isDenied ? (
-            <ShieldAlert className="w-7 h-7" />
-          ) : isUnverified ? (
-            <MailCheck className="w-7 h-7" />
-          ) : isHrLogin ? (
-            <ShieldCheck className="w-7 h-7" />
-          ) : (
-            <UserRound className="w-7 h-7" />
-          )}
-        </div>
-
-        <div className="flex flex-col gap-1.5 max-w-md">
-          <h1 className="font-headline text-headline-md text-light-on-surface text-balance">
-            {isDenied
-              ? 'บัญชีนี้ไม่มีสิทธิ์เข้าถึงระบบฝ่ายบุคคล'
-              : isUnverified
-                ? 'กรุณายืนยันอีเมลของคุณก่อนใช้งาน'
-                : isHrLogin
-                  ? 'เข้าสู่ระบบสำหรับพนักงาน (HR)'
-                  : 'เข้าสู่ระบบเพื่อดำเนินการต่อ'}
-          </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            {isDenied
-              ? `บัญชี ${currentEmail ?? ''} ไม่ได้อยู่ในรายชื่อเจ้าหน้าที่ฝ่ายบุคคล (HR) กรุณาสลับไปใช้บัญชีที่ได้รับสิทธิ์หรือกลับไปหน้าตำแหน่งงาน`
-              : isUnverified
-                ? `เราส่งลิงก์ยืนยันไปที่ ${currentEmail ?? 'อีเมลของคุณ'} แล้ว กรุณาเปิดอีเมลและกดยืนยันตัวตน จากนั้นกดปุ่มตรวจสอบด้านล่าง`
-                : isHrLogin
-                  ? 'เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน หรือบัญชี Google ที่ได้รับอนุมัติเป็นเจ้าหน้าที่ฝ่ายบุคคลของร้านไก่นำโชค'
-                  : 'เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน หรือบัญชี Google เพื่อบันทึกใบสมัครและติดตามสถานะได้อย่างปลอดภัย'}
-          </p>
-        </div>
-
-        {displayError && (
           <div
-            role="alert"
-            className="w-full rounded-md bg-light-error-container text-light-on-error-container border border-light-error/30 px-4 py-2.5 font-body text-body-md text-left"
+            className={`w-12 h-12 rounded-full flex items-center justify-center ${
+              isDenied
+                ? 'bg-light-error-container text-light-on-error-container'
+                : isUnverified
+                  ? 'bg-light-secondary-container text-light-on-secondary-container'
+                  : isHrLogin
+                    ? 'bg-light-secondary-container text-light-on-secondary-container'
+                    : 'bg-light-surface-variant text-light-primary'
+            }`}
           >
-            {displayError}
+            {isDenied ? (
+              <ShieldAlert className="w-6 h-6" />
+            ) : isUnverified ? (
+              <MailCheck className="w-6 h-6" />
+            ) : isHrLogin ? (
+              <ShieldCheck className="w-6 h-6" />
+            ) : (
+              <UserRound className="w-6 h-6" />
+            )}
           </div>
-        )}
 
-        {notice && (
-          <div
-            role="status"
-            className="w-full rounded-md bg-success-container text-on-success-container border border-success/20 px-4 py-2.5 font-body text-body-md text-left flex items-start gap-2"
-          >
-            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-            <span>{notice}</span>
+          <div className="flex flex-col gap-1.5 max-w-md">
+            <h1 className="font-headline text-headline-md text-light-on-surface text-balance">
+              {isDenied
+                ? 'บัญชีนี้ไม่มีสิทธิ์เข้าถึงระบบฝ่ายบุคคล'
+                : isUnverified
+                  ? 'กรุณายืนยันอีเมลของคุณก่อนใช้งาน'
+                  : isHrLogin
+                    ? 'เข้าสู่ระบบสำหรับพนักงาน (HR)'
+                    : 'เข้าสู่ระบบเพื่อดำเนินการต่อ'}
+            </h1>
+            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              {isDenied
+                ? `บัญชี ${currentEmail ?? ''} ไม่ได้อยู่ในรายชื่อเจ้าหน้าที่ฝ่ายบุคคล (HR) กรุณาสลับไปใช้บัญชีที่ได้รับสิทธิ์หรือกลับไปหน้าตำแหน่งงาน`
+                : isUnverified
+                  ? `เราส่งลิงก์ยืนยันไปที่ ${currentEmail ?? 'อีเมลของคุณ'} แล้ว กรุณาเปิดอีเมลและกดยืนยันตัวตน จากนั้นกดปุ่มตรวจสอบด้านล่าง`
+                  : isHrLogin
+                    ? 'ใช้อีเมลและรหัสผ่าน หรือบัญชี Google ที่ได้รับอนุมัติเป็นเจ้าหน้าที่ฝ่ายบุคคล'
+                    : 'ใช้อีเมลและรหัสผ่าน หรือบัญชี Google เพื่อบันทึกใบสมัครและติดตามผล'}
+            </p>
           </div>
-        )}
 
-        {isDenied ? (
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
-            <button
-              type="button"
-              onClick={onBackToJobs}
-              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer"
+          {displayError && (
+            <div
+              role="alert"
+              className="w-full rounded-md bg-light-error-container text-light-on-error-container border border-light-error/30 px-4 py-2.5 font-body text-body-md text-left"
             >
-              กลับหน้าตำแหน่งงาน
-            </button>
-            {onSignOut && (
+              {displayError}
+            </div>
+          )}
+
+          {notice && (
+            <div
+              role="status"
+              className="w-full rounded-md bg-success-container text-on-success-container border border-success/20 px-4 py-2.5 font-body text-body-md text-left flex items-start gap-2"
+            >
+              <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+              <span>{notice}</span>
+            </div>
+          )}
+
+          {isDenied ? (
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
               <button
                 type="button"
-                onClick={onSignOut}
-                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                onClick={onBackToJobs}
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer"
               >
-                ออกจากระบบ / สลับบัญชี
+                กลับหน้าตำแหน่งงาน
               </button>
-            )}
-          </div>
-        ) : isUnverified ? (
-          <div className="flex flex-col gap-3 w-full">
-            {onRefreshVerification && (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={onRefreshVerification}
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg hover:bg-light-primary-container transition-colors disabled:opacity-60 cursor-pointer"
-              >
-                <RefreshCw className={`w-5 h-5 shrink-0 ${busy ? 'animate-spin' : ''}`} />
-                <span>{busy ? 'กำลังตรวจสอบ...' : 'ยืนยันอีเมลแล้ว ตรวจสอบอีกครั้ง'}</span>
-              </button>
-            )}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full">
-              {onResendVerification && (
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={onResendVerification}
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-low transition-colors disabled:opacity-60 cursor-pointer"
-                >
-                  <Mail className="w-4 h-4 shrink-0" />
-                  <span>ส่งอีเมลยืนยันอีกครั้ง</span>
-                </button>
-              )}
               {onSignOut && (
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="w-full sm:flex-1 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-headline text-label-md hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer"
                 >
-                  ออกจากระบบ
+                  ออกจากระบบ / สลับบัญชี
                 </button>
               )}
             </div>
-          </div>
-        ) : (
-          <div className="w-full flex flex-col gap-4">
-            {/* Mode Switcher */}
-            <div
-              role="tablist"
-              aria-label="วิธีเข้าสู่ระบบด้วยอีเมล"
-              className="grid grid-cols-2 gap-1 p-1 rounded-full bg-light-surface-container"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={formTab === 'login'}
-                onClick={() => {
-                  setFormTab('login');
-                  setLocalError('');
-                }}
-                className={`py-2 px-3 rounded-full font-headline text-label-md transition-colors cursor-pointer ${
-                  formTab === 'login'
-                    ? 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60'
-                    : 'text-light-on-surface-variant hover:text-light-on-surface'
-                }`}
-              >
-                เข้าสู่ระบบ
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={formTab === 'signup'}
-                onClick={() => {
-                  setFormTab('signup');
-                  setLocalError('');
-                }}
-                className={`py-2 px-3 rounded-full font-headline text-label-md transition-colors cursor-pointer ${
-                  formTab === 'signup'
-                    ? 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60'
-                    : 'text-light-on-surface-variant hover:text-light-on-surface'
-                }`}
-              >
-                สมัครบัญชีใหม่
-              </button>
+          ) : isUnverified ? (
+            <div className="flex flex-col gap-3 w-full">
+              {onRefreshVerification && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={onRefreshVerification}
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg hover:bg-light-primary-container transition-colors disabled:opacity-60 cursor-pointer"
+                >
+                  <RefreshCw className={`w-5 h-5 shrink-0 ${busy ? 'animate-spin' : ''}`} />
+                  <span>{busy ? 'กำลังตรวจสอบ...' : 'ยืนยันอีเมลแล้ว ตรวจสอบอีกครั้ง'}</span>
+                </button>
+              )}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full">
+                {onResendVerification && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={onResendVerification}
+                    className="w-full sm:flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-low transition-colors disabled:opacity-60 cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>ส่งอีเมลยืนยันอีกครั้ง</span>
+                  </button>
+                )}
+                {onSignOut && (
+                  <button
+                    type="button"
+                    onClick={onSignOut}
+                    className="w-full sm:flex-1 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-headline text-label-md hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                  >
+                    ออกจากระบบ
+                  </button>
+                )}
+              </div>
             </div>
+          ) : (
+            <div className="w-full flex flex-col gap-4">
+              {/* Mode Switcher */}
+              <div
+                role="tablist"
+                aria-label="วิธีเข้าสู่ระบบด้วยอีเมล"
+                className="grid grid-cols-2 gap-1 p-1 rounded-full bg-light-surface-container"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={formTab === 'login'}
+                  onClick={() => {
+                    setFormTab('login');
+                    setLocalError('');
+                  }}
+                  className={`py-2 px-3 rounded-full font-headline text-label-md transition-colors cursor-pointer ${
+                    formTab === 'login'
+                      ? 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60'
+                      : 'text-light-on-surface-variant hover:text-light-on-surface'
+                  }`}
+                >
+                  เข้าสู่ระบบ
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={formTab === 'signup'}
+                  onClick={() => {
+                    setFormTab('signup');
+                    setLocalError('');
+                  }}
+                  className={`py-2 px-3 rounded-full font-headline text-label-md transition-colors cursor-pointer ${
+                    formTab === 'signup'
+                      ? 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60'
+                      : 'text-light-on-surface-variant hover:text-light-on-surface'
+                  }`}
+                >
+                  สมัครบัญชีใหม่
+                </button>
+              </div>
 
-            {/* Email & Password Form */}
-            <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3.5 text-left" noValidate>
-              {formTab === 'signup' && (
+              {/* Email & Password Form */}
+              <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3.5 text-left" noValidate>
+                {formTab === 'signup' && (
+                  <label className="flex flex-col gap-1">
+                    <span className="font-headline text-label-md text-light-on-surface">
+                      ชื่อ-นามสกุล
+                    </span>
+                    <input
+                      type="text"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="เช่น สมชาย ใจดี"
+                      autoComplete="name"
+                      className="w-full min-h-[46px] px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+                    />
+                  </label>
+                )}
+
                 <label className="flex flex-col gap-1">
-                  <span className="font-headline text-label-md text-light-on-surface">
-                    ชื่อ-นามสกุล
-                  </span>
+                  <span className="font-headline text-label-md text-light-on-surface">อีเมล</span>
                   <input
-                    type="text"
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="เช่น สมชาย ใจดี"
-                    autoComplete="name"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    autoComplete="email"
                     className="w-full min-h-[46px] px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
                   />
                 </label>
-              )}
 
-              <label className="flex flex-col gap-1">
-                <span className="font-headline text-label-md text-light-on-surface">อีเมล</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  autoComplete="email"
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-headline text-label-md text-light-on-surface">
-                    รหัสผ่าน
-                  </span>
-                  {formTab === 'login' && onResetPassword && (
+                <label className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-headline text-label-md text-light-on-surface">
+                      รหัสผ่าน
+                    </span>
+                    {formTab === 'login' && onResetPassword && (
+                      <button
+                        type="button"
+                        onClick={handleForgotPassword}
+                        className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
+                      >
+                        ลืมรหัสผ่าน?
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative flex items-center">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={formTab === 'signup' ? 'อย่างน้อย 6 ตัวอักษร (แนะนำ 8+)' : 'กรอกรหัสผ่าน'}
+                      autoComplete={formTab === 'signup' ? 'new-password' : 'current-password'}
+                      className="w-full min-h-[46px] pl-4 pr-11 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+                    />
                     <button
                       type="button"
-                      onClick={handleForgotPassword}
-                      className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
+                      aria-label={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      className="absolute right-2.5 p-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface cursor-pointer"
                     >
-                      ลืมรหัสผ่าน?
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
-                  )}
-                </div>
-                <div className="relative flex items-center">
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={formTab === 'signup' ? 'อย่างน้อย 6 ตัวอักษร (แนะนำ 8+)' : 'กรอกรหัสผ่าน'}
-                    autoComplete={formTab === 'signup' ? 'new-password' : 'current-password'}
-                    className="w-full min-h-[46px] pl-4 pr-11 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    aria-label={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-2.5 p-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface cursor-pointer"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </label>
+                  </div>
+                </label>
 
-              <button
-                type="submit"
-                disabled={busy}
-                className="mt-1 w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg hover:bg-light-primary-container transition-colors disabled:opacity-60 cursor-pointer"
-              >
-                <KeyRound className="w-[18px] h-[18px] shrink-0" />
-                <span>
-                  {busy
-                    ? 'กำลังดำเนินการ...'
-                    : formTab === 'signup'
-                      ? 'สร้างบัญชีด้วยอีเมล'
-                      : 'เข้าสู่ระบบด้วยอีเมล'}
-                </span>
-              </button>
-            </form>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="mt-1 w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg hover:bg-light-primary-container transition-colors disabled:opacity-60 cursor-pointer"
+                >
+                  <KeyRound className="w-[18px] h-[18px] shrink-0" />
+                  <span>
+                    {busy
+                      ? 'กำลังดำเนินการ...'
+                      : formTab === 'signup'
+                        ? 'สร้างบัญชีด้วยอีเมล'
+                        : 'เข้าสู่ระบบด้วยอีเมล'}
+                  </span>
+                </button>
+              </form>
 
-            {/* Divider */}
-            <div className="flex items-center gap-3 text-light-on-surface-variant">
-              <span className="flex-1 h-px bg-light-outline-variant" />
-              <span className="font-label text-label-sm">หรือ</span>
-              <span className="flex-1 h-px bg-light-outline-variant" />
+              {/* Divider */}
+              <div className="flex items-center gap-3 text-light-on-surface-variant">
+                <span className="flex-1 h-px bg-light-outline-variant" />
+                <span className="font-label text-label-sm">หรือ</span>
+                <span className="flex-1 h-px bg-light-outline-variant" />
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={onSignInGoogle}
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-low transition-colors disabled:opacity-60 cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4 text-light-primary shrink-0" />
+                  <span>เข้าสู่ระบบด้วย Google</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onBackToJobs}
+                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-headline text-label-md hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                >
+                  ดูตำแหน่งงาน
+                </button>
+              </div>
             </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={onSignInGoogle}
-                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-low transition-colors disabled:opacity-60 cursor-pointer"
-              >
-                <LogIn className="w-4 h-4 text-light-primary shrink-0" />
-                <span>เข้าสู่ระบบด้วย Google</span>
-              </button>
-              <button
-                type="button"
-                onClick={onBackToJobs}
-                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-headline text-label-md hover:bg-light-surface-container-low transition-colors cursor-pointer"
-              >
-                ดูตำแหน่งงาน
-              </button>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </section>
     </main>
   );

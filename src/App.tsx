@@ -135,9 +135,19 @@ function mapAuthError(error: unknown): string {
     typeof error === 'object' && error !== null && 'code' in error
       ? String((error as { code?: unknown }).code)
       : '';
+  const currentHost =
+    typeof window !== 'undefined' ? window.location.hostname : '';
   switch (code) {
+    case 'auth/unauthorized-domain':
+      return `โดเมน ${currentHost || 'นี้'} ยังไม่ได้รับอนุญาตใน Firebase Auth กรุณาเพิ่มโดเมนนี้ใน Firebase Console → Authentication → Settings → Authorized domains`;
+    case 'auth/popup-blocked':
+      return 'เบราว์เซอร์บล็อกหน้าต่างป๊อปอัปของ Google กรุณาอนุญาตป๊อปอัปสำหรับเว็บนี้ หรือเปิดลิงก์แอปในแท็บเบราว์เซอร์ใหม่แล้วลองอีกครั้ง';
+    case 'auth/popup-closed-by-user':
+      return `หน้าต่างเข้าสู่ระบบ Google ถูกปิดก่อนเสร็จสิ้น หากหน้าต่างเด้งปิดเองทันที กรุณาลองเปิดแอปในแท็บใหม่ อนุญาตป๊อปอัป หรือตรวจสอบ Authorized domains (${currentHost})`;
+    case 'auth/cancelled-popup-request':
+      return 'คำขอเข้าสู่ระบบเดิมถูกยกเลิก กรุณากดปุ่มเข้าสู่ระบบอีกครั้ง';
     case 'auth/operation-not-allowed':
-      return 'ระบบอีเมลและรหัสผ่านยังไม่ได้เปิดใช้งานใน Firebase Console กรุณาเปิดใช้ Email/Password หรือเข้าสู่ระบบด้วย Google แทนชั่วคราว';
+      return 'วิธีเข้าสู่ระบบนี้ยังไม่ได้เปิดใช้งานใน Firebase Console (Authentication → Sign-in method)';
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
@@ -152,10 +162,12 @@ function mapAuthError(error: unknown): string {
       return 'มีความพยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่';
     case 'auth/network-request-failed':
       return 'ไม่สามารถเชื่อมต่อเครือข่ายได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
-    case 'auth/popup-closed-by-user':
-      return '';
+    case 'auth/internal-error':
+      return 'เกิดข้อผิดพลาดระหว่างเปิดหน้าต่างเข้าสู่ระบบ Google (auth/internal-error) กรุณาลองเปิดแอปในแท็บใหม่ หรือใช้วิธีอีเมลและรหัสผ่าน';
     default:
-      return 'ไม่สามารถเข้าสู่ระบบได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง';
+      return code
+        ? `ไม่สามารถเข้าสู่ระบบได้ในขณะนี้ (${code}) กรุณาลองใหม่อีกครั้ง`
+        : 'ไม่สามารถเข้าสู่ระบบได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง';
   }
 }
 
@@ -310,6 +322,7 @@ export default function App() {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (error) {
+      console.error('Google sign-in failed:', error);
       const message = mapAuthError(error);
       if (message) setAuthError(message);
     } finally {
@@ -716,11 +729,14 @@ export default function App() {
     if (activeScreen === 'jobs') {
       if (!jobsLoaded) {
         return (
-          <main className="flex-1 w-full max-w-5xl mx-auto px-page-margin md:px-gutter-lg py-section flex flex-col gap-4">
-            <div className="h-36 rounded-xl bg-light-surface-container animate-pulse" />
+          <main className="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-6 md:py-10 flex flex-col gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <div className="lg:col-span-6 h-72 rounded-xl bg-light-surface-container animate-pulse" />
+              <div className="lg:col-span-6 h-72 lg:h-96 rounded-xl bg-light-surface-container animate-pulse" />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="h-48 rounded-xl bg-light-surface-container animate-pulse" />
-              <div className="h-48 rounded-xl bg-light-surface-container animate-pulse" />
+              <div className="h-80 rounded-xl bg-light-surface-container animate-pulse" />
+              <div className="h-80 rounded-xl bg-light-surface-container animate-pulse" />
             </div>
           </main>
         );
@@ -733,9 +749,9 @@ export default function App() {
             isHrStaff={isHrStaff}
             onGoToHr={() => handleNavigate('hr')}
           />
-          <footer className="w-full max-w-5xl mx-auto px-page-margin md:px-gutter-lg pb-8 pt-4 border-t border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-3 text-light-on-surface-variant">
+          <footer className="w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg pb-10 pt-5 border-t border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-3 text-light-on-surface-variant">
             <span className="font-label text-label-sm">
-              © ไก่นำโชค — สวัสดิการประกันสังคมและอื่นๆ ตามที่กฎหมายกำหนด
+              © ไก่นำโชค · สวัสดิการประกันสังคมและอื่นๆ ตามที่กฎหมายกำหนด
             </span>
             <button
               type="button"
