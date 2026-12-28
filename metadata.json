@@ -1,0 +1,6 @@
+{
+  "name": "ไก่นำโชค — ระบบรับสมัครงานออนไลน์",
+  "description": "ศูนย์รับสมัครงานออนไลน์ ติดตามสถานะใบสมัคร และแดชบอร์ดฝ่ายบุคคล (HR) สำหรับทีมงานไก่นำโชค",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

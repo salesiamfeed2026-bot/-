@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แดชบอร์ดฝ่ายบุคคล (HR) — ไก่นำโชค</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8671fdf8def2762f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#C81E1E',
+        'brand-gold': '#FACC15',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#A1000C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C81E1E',
+        'light-on-primary-container': '#FFDDD9',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC425',
+        'light-on-secondary-container': '#6D5200',
+        'light-tertiary': '#00508B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069B3',
+        'light-on-tertiary-container': '#D7E6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FFDAD6',
+        'light-on-surface-variant': '#5C403C',
+        'light-outline': '#906F6B',
+        'light-outline-variant': '#E5BDB8',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#C81E1E',
+        'dark-on-primary-container': '#FFDDD9',
+        'dark-secondary': '#FFCA45',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#E4AE00',
+        'dark-on-secondary-container': '#5B4400',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0069B3',
+        'dark-on-tertiary-container': '#D7E6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#5C403C',
+        'dark-on-surface-variant': '#E5BDB8',
+        'dark-outline': '#AC8884',
+        'dark-outline-variant': '#5C403C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#BC1317',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Brand Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbkAR-IDVpgiGF_Lb0obdTZCt0_GwYPhfraX1QJ0uEqwVPPFY0SBG_TLl4zB9n9H15el8sT4LzqBrrqBzX3EqagXkpzvZWPXJ4BNS9sX3aSxo6WjRUXNFaUc-Kfti6SFJ_D20cFn21BxDGJTyVNVeOfQ-W_al3tpxwY3NtH6f_p6EIzWV2Lfd9_dF3oR9OY3Czqb0I1afASe9kIlI6QgNmLvmi7iZ9tLXrclAnXI9vtInTIqnaf_aSlQ" alt="โลโก้ไก่นำโชค" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="d3b6103035fc6a90===../../uploads/477726161_1005159971633701_6813296450082-31c1f8.jpg">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">ไก่นำโชค HR</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">จัดการใบสมัครงาน</span>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-headline text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-sm">ฝ่ายบุคคล</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Heading -->
+      <section class="flex flex-col gap-1">
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">
+          รายชื่อผู้สมัครงาน
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          ตรวจสอบประวัติและนัดหมายสัมภาษณ์ผู้สมัครทุกสาขา
+        </p>
+      </section>
+
+      <!-- Glanceable Summary Metrics -->
+      <section class="grid grid-cols-3 gap-2.5">
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ผู้สมัครใหม่</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-primary">8</span>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">รอนัดสัมภาษณ์</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-on-surface">5</span>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ผ่านคัดเลือก</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-success">3</span>
+        </article>
+      </section>
+
+      <!-- Search -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-[20px] pointer-events-none">search</span>
+        <input id="hr-search" type="search" placeholder="ค้นหาชื่อผู้สมัคร หรือรหัสใบสมัคร..." class="w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+      </label>
+
+      <!-- Filter Chips -->
+      <section class="flex flex-wrap gap-2" aria-label="กรองสถานะผู้สมัคร">
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-status="all" aria-pressed="true" type="button" class="hr-filter inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-variant border border-light-primary text-light-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+          <span data-design-text-token="label-md">ทั้งหมด (4)</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-status="pending" aria-pressed="false" type="button" class="hr-filter inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">รอตรวจสอบ</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-status="interview" aria-pressed="false" type="button" class="hr-filter inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">นัดสัมภาษณ์แล้ว</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-status="passed" aria-pressed="false" type="button" class="hr-filter inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">ผ่านคัดเลือก</span>
+        </button>
+      </section>
+
+      <!-- Applicant Cards -->
+      <section class="flex flex-col gap-gutter-md">
+
+        <!-- Applicant 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="pending" class="applicant-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">KNC-2026-0485</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">นภาวรรณ ศรีสุข (น้ำ)</h2>
+            </div>
+            <span class="status-badge px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-headline text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">รอตรวจสอบ</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-primary">พนักงานครัวและปรุงอาหาร</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">ประสบการณ์ 3 ปี • เริ่มงานได้ทันที • 086-321-4455</span>
+          </div>
+          <footer class="grid grid-cols-2 gap-2.5">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-md">ดูเรซูเม่</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="invite-btn inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+              <span data-design-text-token="label-md">นัดสัมภาษณ์</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Applicant 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="interview" class="applicant-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">KNC-2026-0482</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">กิตติพงศ์ วัฒนา (กิต)</h2>
+            </div>
+            <span class="status-badge px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-headline text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">นัดสัมภาษณ์แล้ว</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-primary">พนักงานบริการหน้าร้าน (สาขากรุงเทพฯ)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">นัด 30 ธ.ค. 69 เวลา 10:30 น. • 089-456-7890</span>
+          </div>
+          <footer class="grid grid-cols-2 gap-2.5">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-md">ดูเรซูเม่</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-success-container text-on-success-container font-headline text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md">ผ่านสัมภาษณ์</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Applicant 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="pending" class="applicant-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">KNC-2026-0481</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">ธนากร รุ่งเรือง (ต้น)</h2>
+            </div>
+            <span class="status-badge px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-headline text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">รอตรวจสอบ</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-primary">ผู้ช่วยผู้จัดการสาขา</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">ประสบการณ์ 4 ปี • แจ้งล่วงหน้า 15 วัน • 081-778-9012</span>
+          </div>
+          <footer class="grid grid-cols-2 gap-2.5">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-md">ดูเรซูเม่</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="invite-btn inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+              <span data-design-text-token="label-md">นัดสัมภาษณ์</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Applicant 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="passed" class="applicant-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">KNC-2026-0476</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">ปิยะดา มั่นคง (ปิ๊ก)</h2>
+            </div>
+            <span class="status-badge px-3 py-1 rounded-full bg-success-container text-on-success-container font-headline text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">ผ่านคัดเลือก</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-primary">พนักงานจัดส่งสินค้า (ไรเดอร์ประจำ)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">เริ่มงาน 2 ม.ค. 70 • สาขาลาดพร้าว • 092-554-1122</span>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.hr-filter');
+      const cards = document.querySelectorAll('.applicant-card');
+      const searchInput = document.getElementById('hr-search');
+      let activeStatus = 'all';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const matchStatus = activeStatus === 'all' || card.dataset.status === activeStatus;
+          const matchText = !q || card.innerText.toLowerCase().includes(q);
+          card.hidden = !(matchStatus && matchText);
+        });
+      }
+
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatus = btn.dataset.status;
+          filters.forEach((f) => {
+            f.setAttribute('aria-pressed', 'false');
+            f.classList.remove('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+            f.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+          btn.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      document.querySelectorAll('.invite-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.applicant-card');
+          const badge = card.querySelector('.status-badge');
+          card.dataset.status = 'interview';
+          badge.className = 'status-badge px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-headline text-label-sm shrink-0';
+          badge.innerHTML = '<span data-design-text-token="label-sm">นัดสัมภาษณ์แล้ว</span>';
+          btn.disabled = true;
+          btn.classList.add('opacity-60');
+          btn.querySelector('[data-design-text-token]').textContent = 'ส่งนัดหมายแล้ว';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

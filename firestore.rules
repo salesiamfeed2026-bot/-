@@ -1,0 +1,320 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email != null;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailKey(emailKey) {
+      return emailKey is string
+        && emailKey.size() >= 5
+        && emailKey.size() <= 160
+        && emailKey.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email.lower() == 'salesiamfeed2026@gmail.com';
+    }
+
+    function isHrStaff() {
+      return isBootstrapAdmin()
+        || (
+          isVerifiedUser()
+          && exists(/databases/$(database)/documents/hrStaff/$(request.auth.token.email.lower()))
+        );
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidJobPosting(data) {
+      return data.keys().hasAll([
+          'title',
+          'category',
+          'categoryLabel',
+          'categoryShortLabel',
+          'employmentType',
+          'branches',
+          'salaryRange',
+          'salaryShort',
+          'defaultExpectedSalary',
+          'description',
+          'urgent',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'category',
+          'categoryLabel',
+          'categoryShortLabel',
+          'employmentType',
+          'branches',
+          'salaryRange',
+          'salaryShort',
+          'defaultExpectedSalary',
+          'description',
+          'urgent',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.category is string && data.category in ['service', 'kitchen', 'management', 'delivery']
+        && data.categoryLabel is string && data.categoryLabel.size() >= 1 && data.categoryLabel.size() <= 60
+        && data.categoryShortLabel is string && data.categoryShortLabel.size() >= 1 && data.categoryShortLabel.size() <= 40
+        && data.employmentType is string && data.employmentType.size() >= 1 && data.employmentType.size() <= 80
+        && data.branches is string && data.branches.size() >= 1 && data.branches.size() <= 160
+        && data.salaryRange is string && data.salaryRange.size() >= 1 && data.salaryRange.size() <= 80
+        && data.salaryShort is string && data.salaryShort.size() >= 1 && data.salaryShort.size() <= 60
+        && data.defaultExpectedSalary is string && data.defaultExpectedSalary.size() >= 1 && data.defaultExpectedSalary.size() <= 40
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 1000
+        && data.urgent is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'applicantUid',
+          'jobId',
+          'jobTitle',
+          'fullName',
+          'nickname',
+          'age',
+          'phone',
+          'email',
+          'availability',
+          'expectedSalary',
+          'experienceSummary',
+          'resumeFileName',
+          'resumeFileSize',
+          'status',
+          'submittedDate',
+          'interviewConfirmed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'applicantUid',
+          'jobId',
+          'jobTitle',
+          'fullName',
+          'nickname',
+          'age',
+          'phone',
+          'email',
+          'availability',
+          'expectedSalary',
+          'experienceSummary',
+          'experienceYearsLabel',
+          'resumeFileName',
+          'resumeFileSize',
+          'status',
+          'submittedDate',
+          'screenedDate',
+          'interviewDate',
+          'interviewFullDate',
+          'interviewTime',
+          'interviewLocation',
+          'interviewConfirmed',
+          'resultDate',
+          'startDate',
+          'branch',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.applicantUid)
+        && isValidId(data.jobId)
+        && data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 160
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 160
+        && data.nickname is string && data.nickname.size() <= 60
+        && data.age is int && data.age >= 15 && data.age <= 80
+        && data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 32
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.availability is string && data.availability.size() >= 1 && data.availability.size() <= 80
+        && data.expectedSalary is string && data.expectedSalary.size() >= 1 && data.expectedSalary.size() <= 40
+        && data.experienceSummary is string && data.experienceSummary.size() <= 2000
+        && isOptionalString(data, 'experienceYearsLabel', 60)
+        && data.resumeFileName is string && data.resumeFileName.size() <= 200
+        && data.resumeFileSize is string && data.resumeFileSize.size() <= 40
+        && data.status is string && data.status in ['pending', 'interview', 'passed']
+        && data.submittedDate is string && data.submittedDate.size() >= 1 && data.submittedDate.size() <= 40
+        && isOptionalString(data, 'screenedDate', 40)
+        && isOptionalString(data, 'interviewDate', 40)
+        && isOptionalString(data, 'interviewFullDate', 80)
+        && isOptionalString(data, 'interviewTime', 40)
+        && isOptionalString(data, 'interviewLocation', 160)
+        && data.interviewConfirmed is bool
+        && isOptionalString(data, 'resultDate', 40)
+        && isOptionalString(data, 'startDate', 40)
+        && isOptionalString(data, 'branch', 120)
+        && isOptionalString(data, 'note', 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHrStaffMember(data, emailKey) {
+      return data.keys().hasAll(['email', 'displayName', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'addedBy', 'createdAt'])
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 160
+        && data.email.lower() == emailKey
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && isValidId(data.addedBy)
+        && data.createdAt is timestamp;
+    }
+
+    // ---------- Public Job Board (/jobs) ----------
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId);
+      allow list: if true;
+      allow create: if isValidId(jobId)
+        && isValidJobPosting(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isHrStaff();
+      allow update: if isValidId(jobId)
+        && isValidJobPosting(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'category',
+          'categoryLabel',
+          'categoryShortLabel',
+          'employmentType',
+          'branches',
+          'salaryRange',
+          'salaryShort',
+          'defaultExpectedSalary',
+          'description',
+          'urgent',
+          'updatedAt'
+        ])
+        && isHrStaff();
+      allow delete: if isValidId(jobId) && isHrStaff();
+    }
+
+    // ---------- Applications (/applications) — Strict PII Isolation ----------
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId)
+        && isSignedIn()
+        && (existing().applicantUid == request.auth.uid || isHrStaff());
+
+      allow list: if isSignedIn()
+        && (resource.data.applicantUid == request.auth.uid || isHrStaff());
+
+      allow create: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().applicantUid == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().interviewConfirmed == false
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/jobs/$(incoming().jobId));
+
+      allow update: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().applicantUid == existing().applicantUid
+        && incoming().jobId == existing().jobId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Applicant confirms their own scheduled interview
+          (
+            existing().applicantUid == request.auth.uid
+            && existing().status == 'interview'
+            && existing().interviewConfirmed == false
+            && incoming().interviewConfirmed == true
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'interviewConfirmed',
+              'updatedAt'
+            ])
+          )
+          // Action 2: HR Staff screens, schedules interview, or updates hiring outcome
+          || (
+            isHrStaff()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'screenedDate',
+              'interviewDate',
+              'interviewFullDate',
+              'interviewTime',
+              'interviewLocation',
+              'interviewConfirmed',
+              'resultDate',
+              'startDate',
+              'branch',
+              'note',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(applicationId) && isHrStaff();
+    }
+
+    // ---------- HR Staff Registry (/hrStaff) ----------
+    match /hrStaff/{emailKey} {
+      allow get: if isValidEmailKey(emailKey)
+        && isVerifiedUser()
+        && (
+          request.auth.token.email.lower() == emailKey
+          || isBootstrapAdmin()
+        );
+
+      allow list: if isBootstrapAdmin();
+
+      allow create: if isValidEmailKey(emailKey)
+        && isValidHrStaffMember(incoming(), emailKey)
+        && incoming().addedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && isBootstrapAdmin();
+
+      allow update: if isValidEmailKey(emailKey)
+        && isValidHrStaffMember(incoming(), emailKey)
+        && incoming().email == existing().email
+        && incoming().addedBy == existing().addedBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName'])
+        && isBootstrapAdmin();
+
+      allow delete: if isValidEmailKey(emailKey) && isBootstrapAdmin();
+    }
+  }
+}

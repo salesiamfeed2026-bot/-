@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "JobPosting": {
+      "title": "JobPosting",
+      "description": "ตำแหน่งงานที่เปิดรับสมัครของร้านไก่นำโชค",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "ชื่อตำแหน่งงาน"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["service", "kitchen", "management", "delivery"],
+          "description": "หมวดหมู่ตำแหน่งงาน"
+        },
+        "categoryLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "ชื่อหมวดหมู่เต็ม"
+        },
+        "categoryShortLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "ชื่อหมวดหมู่แบบย่อ"
+        },
+        "employmentType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "ประเภทการจ้างงาน"
+        },
+        "branches": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "สาขาที่เปิดรับสมัคร"
+        },
+        "salaryRange": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "ช่วงเงินเดือนแบบเต็ม"
+        },
+        "salaryShort": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "ช่วงเงินเดือนแบบย่อ"
+        },
+        "defaultExpectedSalary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "เงินเดือนที่คาดหวังค่าเริ่มต้น"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "รายละเอียดหน้าที่ความรับผิดชอบ"
+        },
+        "urgent": {
+          "type": "boolean",
+          "description": "สถานะเปิดรับสมัครด่วน"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "เวลาที่สร้างประกาศงาน (serverTimestamp)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "เวลาที่แก้ไขประกาศงานล่าสุด (serverTimestamp)"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "categoryLabel",
+        "categoryShortLabel",
+        "employmentType",
+        "branches",
+        "salaryRange",
+        "salaryShort",
+        "defaultExpectedSalary",
+        "description",
+        "urgent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "ใบสมัครงานพร้อมข้อมูลติดต่อ (PII) จำกัดสิทธิ์เฉพาะเจ้าของใบสมัครและฝ่ายบุคคล",
+      "type": "object",
+      "properties": {
+        "applicantUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID ของผู้สมัครงานจาก Firebase Authentication"
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "รหัสอ้างอิงเอกสารในคอลเลกชัน jobs"
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "ชื่อตำแหน่งงาน ณ เวลาที่สมัคร"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "ชื่อ-นามสกุลผู้สมัคร"
+        },
+        "nickname": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "ชื่อเล่น"
+        },
+        "age": {
+          "type": "integer",
+          "description": "อายุผู้สมัคร (15-80 ปี)"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32,
+          "description": "เบอร์โทรศัพท์ติดต่อกลับ (PII)"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "อีเมลติดต่อกลับ (PII)"
+        },
+        "availability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "ช่วงเวลาที่พร้อมเริ่มงาน"
+        },
+        "expectedSalary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "เงินเดือนที่คาดหวัง"
+        },
+        "experienceSummary": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "สรุปประสบการณ์ทำงานที่ผ่านมา"
+        },
+        "experienceYearsLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "ข้อความสรุปจำนวนปีประสบการณ์"
+        },
+        "resumeFileName": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "ชื่อไฟล์เรซูเม่แนบ"
+        },
+        "resumeFileSize": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ขนาดไฟล์เรซูเม่แนบ"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "interview", "passed"],
+          "description": "สถานะใบสมัครงาน"
+        },
+        "submittedDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "วันที่ส่งใบสมัครรูปแบบไทย"
+        },
+        "screenedDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "วันที่คัดกรองเบื้องต้น"
+        },
+        "interviewDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "วันนัดสัมภาษณ์แบบย่อ"
+        },
+        "interviewFullDate": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "วันนัดสัมภาษณ์แบบเต็ม"
+        },
+        "interviewTime": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "เวลานัดสัมภาษณ์"
+        },
+        "interviewLocation": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "สถานที่นัดสัมภาษณ์"
+        },
+        "interviewConfirmed": {
+          "type": "boolean",
+          "description": "สถานะยืนยันเข้าร่วมสัมภาษณ์โดยผู้สมัคร"
+        },
+        "resultDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "วันที่แจ้งผลคัดเลือก"
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "กำหนดวันเริ่มงาน"
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "สาขาประจำการ"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "หมายเหตุสำหรับผู้สมัคร"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "เวลาที่สร้างใบสมัคร (serverTimestamp)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "เวลาที่อัปเดตใบสมัครล่าสุด (serverTimestamp)"
+        }
+      },
+      "required": [
+        "applicantUid",
+        "jobId",
+        "jobTitle",
+        "fullName",
+        "nickname",
+        "age",
+        "phone",
+        "email",
+        "availability",
+        "expectedSalary",
+        "experienceSummary",
+        "resumeFileName",
+        "resumeFileSize",
+        "status",
+        "submittedDate",
+        "interviewConfirmed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HrStaffMember": {
+      "title": "HrStaffMember",
+      "description": "รายชื่ออีเมลเจ้าหน้าที่ฝ่ายบุคคล (HR) ที่ได้รับอนุญาตเข้าถึงระบบจัดการรับสมัคร",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "อีเมลเจ้าหน้าที่ HR (ตัวพิมพ์เล็ก)"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "ชื่อ-นามสกุลเจ้าหน้าที่"
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID ผู้ดูแลระบบที่เพิ่มสิทธิ์"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "เวลาที่เพิ่มสิทธิ์ (serverTimestamp)"
+        }
+      },
+      "required": ["email", "displayName", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobPosting" },
+      "description": "ตำแหน่งงานที่เปิดรับสมัคร (สาธารณะอ่านได้ เฉพาะ HR จัดการได้)"
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "ใบสมัครงานของแต่ละบุคคล (จำกัดสิทธิ์เฉพาะเจ้าของและฝ่ายบุคคล)"
+    },
+    "/hrStaff/{emailKey}": {
+      "schema": { "$ref": "#/entities/HrStaffMember" },
+      "description": "รายชื่อสิทธิ์เจ้าหน้าที่ฝ่ายบุคคล (จัดการได้เฉพาะผู้ดูแลระบบหลักเท่านั้น)"
+    }
+  }
+}
